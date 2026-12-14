@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — DSH AI Backup</title>
+  <meta name="description" content="Privacy Policy for DSH AI Backup describing Google Drive OAuth scopes, data handling, Google API Services User Data Policy Limited Use compliance, and revocation steps.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://geraldwzx-creator.github.io/dsh-ai-backup/privacy.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <span>DSH AI Backup</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="privacy-title">
+      <div class="badge-row">
+        <span class="badge">Privacy Policy</span>
+        <span class="badge badge-warn">Personal Use Only · Under Construction</span>
+      </div>
+      <h1 id="privacy-title">Privacy Policy</h1>
+      <p class="lead">
+        This Privacy Policy explains how <strong>DSH AI Backup</strong> accesses, uses, stores, retains, and deletes Google user data when connecting to Google Drive via Google OAuth.
+      </p>
+      <div class="zh-note" lang="zh-Hans">
+        <strong>中文说明：</strong>本隐私政策说明 DSH AI Backup 在通过 Google OAuth 连接 Google Drive 时如何访问、使用、存储、保留及删除 Google 用户数据，并说明用户撤销授权的方式及对 Google API Services User Data Policy（含 Limited Use 要求）的遵守情况。
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="scope-personal-heading">
+      <h2 id="scope-personal-heading">1. Scope &amp; Personal-Use Notice</h2>
+      <p>
+        DSH AI Backup is a personal backup system <strong>currently under construction</strong> and intended <strong>solely for the owner&rsquo;s personal use</strong>. It is not offered to the general public, does not support public user registration, and does not operate a multi-tenant cloud service.
+      </p>
+      <p>
+        This website is a pure static informational site hosted on GitHub Pages for Google OAuth branding and transparency. Visiting this website does not require login and does not process OAuth callbacks. The site itself does not actively collect visitor data, sets no application cookies, and uses no third-party analytics, advertising, or tracking scripts; however, the GitHub Pages hosting platform may process necessary access logs in accordance with its own privacy policy.
+      </p>
+      <div class="zh-note" lang="zh-Hans">
+        DSH AI Backup 为正在建设中的个人备份系统，目前仅供所有者本人使用。本静态网站自身不主动收集访客数据、不设置应用 Cookie、不使用第三方统计或追踪脚本，且无登录或 OAuth 回调功能；但 GitHub Pages 托管平台可能按照其隐私政策处理必要访问日志。
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="oauth-scopes-heading">
+      <h2 id="oauth-scopes-heading">2. Google OAuth Scopes &amp; Purpose of Access</h2>
+      <p>
+        DSH AI Backup is designed to use <a href="https://restic.net/" rel="noopener noreferrer">restic</a> for client-side encrypted backup creation and <a href="https://rclone.org/drive/" rel="noopener noreferrer">rclone</a> to communicate with the Google Drive API. Google Drive is used solely to store encrypted backup repositories and recovery data.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">OAuth Scope</th>
+              <th scope="col">Intended Operational Purpose</th>
+              <th scope="col">Boundary &amp; Minimization</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>https://www.googleapis.com/auth/drive</code><br><span class="zh-inline" lang="zh-Hans">Google Drive 完整文件访问权限</span></td>
+              <td>Enables <code>rclone</code> to upload, list, read, verify, and prune encrypted backup repository objects and recovery data stored in the owner&rsquo;s designated Google Drive backup folders.</td>
+              <td>Technically allows access to the entire Google Drive. Restricting operations to designated backup directories is an application runtime restriction rather than OAuth-level permission isolation; the workflow is intended solely for backup paths and does not index, analyze, or distribute unrelated personal documents.<br><span class="zh-inline" lang="zh-Hans">该完整权限在技术上允许访问整个 Google Drive；限定操作指定备份目录属于程序运行限制，而非 OAuth 权限隔离。</span></td>
+            </tr>
+            <tr>
+              <td><code>https://www.googleapis.com/auth/drive.file</code><br><span class="zh-inline" lang="zh-Hans">应用创建/打开文件最小权限（后续验证建议）</span></td>
+              <td>If adopted during future least-privilege verification, limits <code>rclone</code> access strictly to encrypted backup repository files and recovery objects created or opened by DSH AI Backup.</td>
+              <td>Does not grant access to unrelated Google Drive files created outside this application.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Only the scope actually selected in the owner&rsquo;s OAuth consent screen and <code>rclone</code> configuration is requested at authorization time.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="data-handling-heading">
+      <h2 id="data-handling-heading">3. How Google User Data Is Accessed, Used, Stored &amp; Shared</h2>
+      <ul>
+        <li><strong>Data Accessed:</strong> File objects, folder metadata, and transfer statuses required by <code>rclone</code> to write, list, read, check, and prune encrypted backup repositories and recovery data on the owner&rsquo;s Google Drive, together with OAuth authorization tokens issued by Google for the owner&rsquo;s local backup client.</li>
+        <li><strong>Data Use:</strong> Accessed data is intended exclusively to perform client-side encrypted backups, verify repository integrity, manage snapshot retention, and restore data to the owner&rsquo;s systems.</li>
+        <li><strong>Data Storage:</strong> Encrypted backup archives are stored inside the owner&rsquo;s own Google Drive account. Backup payloads are designed to be encrypted on the client side using <code>restic</code> prior to upload. OAuth tokens remain in the owner&rsquo;s private local client configuration rather than on any public web server. Because the system is currently under construction, un-deployed backup features and unverified security controls are not claimed as already implemented.</li>
+        <li><strong>Data Sharing:</strong> DSH AI Backup does <strong>not</strong> sell, rent, disclose, or transfer Google user data to any third parties, advertisers, data brokers, or external analytics services.</li>
+      </ul>
+      <div class="zh-note" lang="zh-Hans">
+        <strong>数据生命周期说明：</strong>仅访问完成加密备份、校验、清理与恢复所需的 Google Drive 文件与元数据；备份内容在客户端经 restic 加密后存入所有者自己的 Google Drive，不经过任何公开第三方后端服务器；绝不向第三方出售、共享或转让 Google 用户数据。
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limited-use-heading">
+      <h2 id="limited-use-heading">4. Google API Services User Data Policy &amp; Limited Use</h2>
+      <div class="callout">
+        <p class="callout-title">Affirmative Limited Use Disclosure</p>
+        <p>
+          DSH AI Backup&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the Limited Use requirements. This disclosure reflects the owner&rsquo;s binding policy commitment and does not claim that Google has issued any official compliance certification.
+        </p>
+      </div>
+      <p>Specifically, DSH AI Backup strictly prohibits using Google user data for any of the following purposes:</p>
+      <ul>
+        <li>Serving, targeting, or measuring advertisements (including personalized, retargeting, or contextual ads).</li>
+        <li>Training, fine-tuning, validating, or improving artificial intelligence (AI) or machine learning (ML) models.</li>
+        <li>Unrelated behavioral analytics, user profiling, creditworthiness assessment, or resale to third parties.</li>
+        <li>Unauthorized human reading of Google Drive contents (the system is operated solely by the account owner for their own encrypted backups).</li>
+      </ul>
+      <div class="zh-note" lang="zh-Hans">
+        本应用承诺严格遵守 Google API Services User Data Policy 与 Limited Use 要求（此为所有者政策承诺，不声称已获得 Google 官方合规认证）：严禁将 Google 用户数据用于广告、AI/机器学习模型训练或任何与备份恢复无关的分析。
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="retention-deletion-heading">
+      <h2 id="retention-deletion-heading">5. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li><strong>Encrypted Backups in Google Drive:</strong> Encrypted backup files remain in the owner&rsquo;s Google Drive under the owner&rsquo;s direct control until pruned by the owner&rsquo;s backup retention workflow or deleted directly through the Google Drive interface.</li>
+        <li><strong>Local OAuth Tokens &amp; Metadata:</strong> OAuth credentials and local cache metadata stored on the owner&rsquo;s backup client are retained only while the owner actively uses the backup configuration and can be deleted immediately from the owner&rsquo;s local device at any time.</li>
+        <li><strong>No External Server Retention:</strong> This static website stores zero user data, logs zero user credentials, and retains no copies of any Google Drive files.</li>
+      </ul>
+      <div class="zh-note" lang="zh-Hans">
+        加密备份文件保存在所有者本人 Google Drive 中，保留与删除完全由所有者通过备份清理策略或 Google Drive 界面直接控制；本地 OAuth 令牌可随时从客户端配置中删除；本静态网站不保存任何用户数据。
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="revocation-heading">
+      <h2 id="revocation-heading">6. How to Revoke Google OAuth Authorization</h2>
+      <p>You can revoke DSH AI Backup&rsquo;s access to your Google Account at any time:</p>
+      <ol>
+        <li>Open your Google Account <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">Third-Party Connections</a> page (<code>https://myaccount.google.com/connections</code>).</li>
+        <li>Locate <strong>DSH AI Backup</strong> in the list of connected third-party apps and services.</li>
+        <li>Select <strong>DSH AI Backup</strong>, choose <strong>Delete all connections you have with DSH AI Backup</strong> (or <strong>Remove access</strong>), and confirm.</li>
+        <li>Optionally, delete any stored OAuth token from your local <code>rclone</code> configuration and remove any encrypted backup folders directly in Google Drive if you no longer wish to keep them.</li>
+      </ol>
+      <p>
+        Once revocation of OAuth authorization takes effect, authorized API access by DSH AI Backup to Google Drive stops. Previously uploaded encrypted backup files remain in your own Google Drive under your sole control until you delete them.
+      </p>
+      <div class="zh-note" lang="zh-Hans">
+        <strong>撤销授权方式：</strong>随时访问 Google 账号的 <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">第三方应用与服务连接页面</a>，找到 <strong>DSH AI Backup</strong> 并选择移除访问权限（Delete all connections / Remove access）。撤销生效后，应用将停止对 Google Drive 的授权访问；已存储的加密备份文件仍由您本人在 Google Drive 中自主管理或删除。
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="changes-contact-heading">
+      <h2 id="changes-contact-heading">7. Policy Updates &amp; Contact Information</h2>
+      <p>
+        As DSH AI Backup progresses from construction to operational use, this Privacy Policy may be updated to reflect finalized scopes or verified practices. Any material changes will be published on this page prior to taking effect. See also our <a href="terms.html">Terms of Service</a> and <a href="index.html">Homepage</a>.
+      </p>
+      <div class="contact-box">
+        <p>
+          <strong>Privacy Contact Email:</strong> <a href="mailto:geraldwzx@gmail.com">geraldwzx@gmail.com</a>
+        </p>
+        <p lang="zh-Hans">
+          <strong>隐私联系邮箱：</strong><a href="mailto:geraldwzx@gmail.com">geraldwzx@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>DSH AI Backup &mdash; Privacy Policy</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <!-- TRUTH-GATE: PASS -->
+</body>
+</html>

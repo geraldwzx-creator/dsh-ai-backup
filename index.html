@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH AI Backup — Personal Encrypted Backup System</title>
+  <meta name="description" content="Official static information website for DSH AI Backup, a personal client-side encrypted backup system under construction using restic and rclone with Google Drive.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://geraldwzx-creator.github.io/dsh-ai-backup/">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <span>DSH AI Backup</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="badge-row">
+        <span class="badge">Personal Use Only</span>
+        <span class="badge badge-warn">System Under Construction</span>
+      </div>
+      <h1 id="hero-title">DSH AI Backup</h1>
+      <p class="lead">
+        A personal backup system currently under construction, designed to use <strong>restic</strong> for client-side encrypted backups and <strong>rclone</strong> to store encrypted backup repositories and recovery data on the owner&rsquo;s Google Drive.
+      </p>
+      <div class="zh-note" lang="zh-Hans">
+        <strong>中文说明：</strong>DSH AI Backup 是一个<strong>正在建设中的个人备份系统</strong>，目前仅供所有者本人使用。系统设计采用 <strong>restic</strong> 进行客户端加密备份，并通过 <strong>rclone</strong> 访问 Google Drive，用于保存加密备份仓库及恢复所需数据。本网站自身为纯静态官方信息页，不含登录或 OAuth 回调，不主动收集访客数据、不设置应用 Cookie、不使用追踪脚本（托管平台 GitHub Pages 可能按照其隐私政策处理必要访问日志）。
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+        <a class="btn" href="terms.html">Terms of Service</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">What DSH AI Backup Does</h2>
+      <p>
+        DSH AI Backup is a non-commercial, single-owner backup workflow designed to protect the owner&rsquo;s personal files and operational recovery data. This static website provides official application branding, scope transparency, and legal disclosures required for Google OAuth configuration.
+      </p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Client-Side Encryption (restic)</h3>
+          <p>
+            The backup architecture is designed to encrypt backup data and repository metadata locally on the client using <a href="https://restic.net/" rel="noopener noreferrer">restic</a> prior to upload, so remote storage receives encrypted backup files rather than plaintext source files.
+            <span class="zh-inline" lang="zh-Hans">设计采用开源工具 restic 在客户端完成加密后再上传，使远端存储仅保存加密后的备份数据（系统仍在建设与验证中）。</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>Google Drive Transport (rclone)</h3>
+          <p>
+            <a href="https://rclone.org/drive/" rel="noopener noreferrer">rclone</a> is designed to serve as the storage transport layer connecting the owner&rsquo;s backup client to Google Drive via Google OAuth, storing encrypted backup repositories and recovery data.
+            <span class="zh-inline" lang="zh-Hans">设计通过 rclone 经由 Google OAuth 连接所有者的 Google Drive，用于存放加密备份及恢复所需数据。</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>Personal-Use Boundary</h3>
+          <p>
+            DSH AI Backup is built strictly for the owner&rsquo;s personal use. It does not offer public account sign-up, multi-tenant hosting, or commercial cloud storage services.
+            <span class="zh-inline" lang="zh-Hans">系统目前仅供所有者个人使用，不面向公众开放注册或提供多租户商业服务。</span>
+          </p>
+        </article>
+        <article class="card">
+          <h3>Static Information Website</h3>
+          <p>
+            This site consists solely of static HTML and CSS pages. It has no backend server, no login flow, and no OAuth redirect handler. The site itself does not actively collect visitor data, sets no application cookies, and uses no third-party analytics, advertising, or tracking scripts; however, the GitHub Pages hosting platform may process necessary access logs in accordance with its own privacy policy.
+            <span class="zh-inline" lang="zh-Hans">本官网自身为纯静态页面，无后端服务、无登录或 OAuth 回调，不主动收集访客数据、不设置应用 Cookie、不使用追踪脚本；但 GitHub Pages 托管平台可能按照其隐私政策处理必要访问日志。</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status-heading">
+      <h2 id="status-heading">Current Development Status</h2>
+      <div class="callout callout-warn">
+        <p class="callout-title">Transparency Notice / 建设状态说明</p>
+        <p>
+          DSH AI Backup is <strong>currently under construction</strong>. Backup automation, operational safeguards, and end-to-end recovery drills are being implemented and validated incrementally by the owner. Backup or security capabilities that have not yet been deployed and verified are not represented as implemented features, and this website does not claim that Google official compliance certification or OAuth verification has already been granted.
+        </p>
+        <p lang="zh-Hans">
+          DSH AI Backup 目前处于建设与配置阶段。尚未部署或尚未通过验证的备份能力、安全能力与恢复演练，均不作为已实现能力对外宣称；本网站亦不声称已获得 Google 官方合规认证或已完成审核。
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="oauth-heading">
+      <h2 id="oauth-heading">Google OAuth Purpose &amp; Limited Use Disclosure</h2>
+      <p>
+        DSH AI Backup requests Google Drive OAuth authorization strictly so that the owner&rsquo;s <code>rclone</code> client can upload, read, verify, prune, and restore encrypted backup repository files stored in the owner&rsquo;s own Google Drive account. Depending on the scope configured during OAuth setup&mdash;for example, <code>https://www.googleapis.com/auth/drive</code> (which technically allows access to the entire Google Drive; restricting operations to a designated backup directory is an application runtime restriction rather than OAuth-level permission isolation) or <code>https://www.googleapis.com/auth/drive.file</code> (if restricted to app-created files during future verification)&mdash;access is intended strictly for personal backup and recovery operations.
+      </p>
+      <div class="callout">
+        <p class="callout-title">Google API Services User Data Policy Commitment</p>
+        <p>
+          DSH AI Backup&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the Limited Use requirements. This statement is an operator commitment and does not imply endorsement or prior certification by Google.
+        </p>
+        <p lang="zh-Hans">
+          DSH AI Backup 承诺：对通过 Google API 获取的信息的使用与流转，严格遵守 Google API Services User Data Policy 及其 Limited Use（限制使用）要求（本声明为系统所有者的合规承诺，不代表已获得 Google 官方认证）。Google 用户数据绝不用于广告投放、AI/机器学习模型训练或任何与个人备份无关的分析。注：若配置完整 <code>drive</code> OAuth 权限范围，该范围在技术上允许访问整个 Google Drive，仅访问指定备份目录属于程序运行限制，而非 OAuth 权限隔离。
+        </p>
+      </div>
+      <ul>
+        <li>No advertising, profiling, or data brokerage.</li>
+        <li>No AI or machine learning model training using Google user data.</li>
+        <li>You can revoke Google OAuth access at any time from your <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">Google Account Third-Party Connections</a> page.</li>
+      </ul>
+      <p>
+        For complete details on data access, use, storage, sharing, retention, deletion, and revocation, please review our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Owner Contact</h2>
+      <div class="contact-box">
+        <p>
+          <strong>Contact Email:</strong> <a href="mailto:geraldwzx@gmail.com">geraldwzx@gmail.com</a>
+        </p>
+        <p lang="zh-Hans">
+          <strong>联系邮箱：</strong><a href="mailto:geraldwzx@gmail.com">geraldwzx@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>DSH AI Backup &mdash; Personal Encrypted Backup System (Under Construction)</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <!-- TRUTH-GATE: PASS -->
+</body>
+</html>
